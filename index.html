@@ -75,6 +75,8 @@
     .h-4 { height: 1rem; }
     .h-5 { height: 1.25rem; }
     .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-11 { height: 2.75rem; }
     .h-10 { height: 2.5rem; }
     .h-14 { height: 3.5rem; }
     .h-20 { height: 5rem; }
@@ -303,6 +305,22 @@
       background-color: #dbe6f7;
     }
 
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bottom-0 { bottom: 0px; }
+    .bottom-20 { bottom: 5rem; }
+    .bottom-36 { bottom: 9rem; }
+    .w-6 { width: 1.5rem; }
+    .h-6 { height: 1.5rem; }
+    .w-12 { width: 3rem; }
+    .h-12 { height: 3rem; }
+    .left-0 { left: 0px; }
+    .right-0 { right: 0px; }
+    .h-16 { height: 4rem; }
+    .max-w-lg { max-width: 32rem; }
+    .pb-20 { padding-bottom: 5.5rem; }
+    .hover\:text-slate-800:hover { color: #1e293b; }
+    .nav-icon-wrap { padding: 0.25rem 0.875rem; border-radius: 9999px; transition: background-color 0.15s ease; }
+    .nav-btn.is-active .nav-icon-wrap { background-color: #eff4fb; }
     .hidden { display: none; }
 
     /* Responsive Breakpoints */
@@ -320,11 +338,13 @@
       .sm\:gap-5 { gap: 1.25rem; }
       .sm\:p-4 { padding: 1rem; }
       .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
       .sm\:p-7 { padding: 1.75rem; }
       .sm\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
       .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
       .sm\:py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
       .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
       .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
       .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
     }
@@ -357,11 +377,6 @@
     }
     .page-section.active {
       display: block;
-      animation: fadeIn 0.16s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     .modal-backdrop {
       background-color: rgba(15, 23, 42, 0.52);
@@ -376,7 +391,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation -->
+  <!-- Top Brand Bar -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
       <button id="brandBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none">
@@ -385,44 +400,20 @@
         </span>
         <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight">LexiVault</span>
       </button>
-
-      <nav class="flex items-center gap-1 sm:gap-2" aria-label="Primary Navigation">
-        <button data-nav="home" type="button" class="nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
-          <span>Home</span>
-        </button>
-        <button data-nav="bank" type="button" class="nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
-          <span>Word Bank</span>
-        </button>
-        <button data-nav="about" type="button" class="nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
-          <span class="hidden sm:inline">About &amp; Guide</span>
-          <span class="sm:hidden">Guide</span>
-        </button>
-      </nav>
+      <span class="text-xs font-medium text-slate-500">Personal Dictionary</span>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 pb-20">
 
     <!-- ==================== PAGE 1: HOME ==================== -->
     <section id="page-home" class="page-section active space-y-6">
       <!-- Hero & Quick Search -->
       <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-5 sm:p-7 text-white shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="space-y-1.5">
-            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Your Personal Multilingual Dictionary</h1>
-            <p class="text-indigo-100 text-sm max-w-xl">Store words with pronunciation, meanings in Hindi, Gujarati &amp; English, numbered examples, images, and tags—saved privately in your browser.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="homeAddWordBtn" type="button" class="px-4 py-2 rounded-xl bg-white text-indigo-700 font-semibold text-sm hover:bg-indigo-50 transition-colors flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Add Word</span>
-            </button>
-            <button id="homeGoBankBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-500/40 border border-indigo-300/40 text-white font-medium text-sm hover:bg-indigo-500/60 transition-colors flex items-center gap-1.5">
-              <i data-lucide="library" class="w-4 h-4"></i>
-              <span>Open Bank</span>
-            </button>
-          </div>
+        <div class="space-y-1.5">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Your Personal Multilingual Dictionary</h1>
+          <p class="text-indigo-100 text-sm max-w-xl">Store words with pronunciation, meanings in Hindi, Gujarati &amp; English, numbered examples, images, and tags—saved privately in your browser.</p>
         </div>
 
         <form id="homeSearchForm" class="mt-5 flex gap-2">
@@ -531,19 +522,11 @@
           <p id="bankCountSubtitle" class="text-xs sm:text-sm text-slate-500">0 words</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="bankAddWordBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 transition-colors flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Add Word</span>
-          </button>
-          <button id="bankBulkCsvBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
-            <span>Bulk CSV</span>
-          </button>
-          <button id="bankBackupBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+          <button id="bankBackupBtn" type="button" class="h-10 px-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-2">
             <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
             <span>Encrypted Backup</span>
           </button>
-          <button id="bankRestoreBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+          <button id="bankRestoreBtn" type="button" class="h-10 px-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-2">
             <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
             <span>Restore</span>
           </button>
@@ -600,19 +583,44 @@
         </div>
       </div>
 
-      <!-- Word Cards Container -->
-      <div id="wordBankContainer" class="space-y-6"></div>
+      <!-- Word List Container -->
+      <div id="wordBankContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== PAGE 2B: SEPARATE WORD DETAIL PAGE ==================== -->
+    <section id="page-word" class="page-section space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <button id="wordPageBackBtn" type="button" class="h-11 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-2">
+          <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+          <span>Back to Word Bank</span>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button id="wordPageEditBtn" type="button" class="h-11 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-2">
+            <i data-lucide="pencil" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            <span>Edit</span>
+          </button>
+          <button id="wordPageDeleteBtn" type="button" class="h-11 px-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-medium hover:bg-rose-100 transition-colors inline-flex items-center justify-center gap-2">
+            <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i>
+            <span>Delete</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="wordDetailPageBody" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5"></div>
     </section>
 
     <!-- ==================== PAGE 3: ABOUT & GUIDE ==================== -->
     <section id="page-about" class="page-section space-y-6">
       <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-3">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-900">About &amp; User Guide</h1>
-          <p class="text-sm text-slate-500 mt-1">Everything you need to know about LexiVault, its word structure, CSV import, and encrypted backups.</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900">About &amp; User Guide</h1>
+            <p class="text-sm text-slate-500 mt-1">Everything you need to know about LexiVault, its word structure, CSV import, encrypted backups, and offline PWA mode.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">Version 2.0</span>
         </div>
         <p class="text-sm text-slate-700 leading-relaxed">
-          <strong>LexiVault</strong> is a portable, single-file personal dictionary built for multilingual learners. Every word you add is stored locally inside your browser's IndexedDB database (with automatic local fallback) — nothing is uploaded to any external server.
+          <strong>LexiVault</strong> is an offline-first personal multilingual dictionary designed for fast mobile and desktop study. All your words, images, and notes stay privately inside your browser's IndexedDB storage (with automatic local fallback) — nothing is ever sent to an external server.
         </p>
       </div>
 
@@ -621,29 +629,29 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
           <h2 class="font-semibold text-slate-900">1. Word Structure</h2>
           <ul class="text-sm text-slate-700 space-y-2">
-            <li><strong>Word &amp; Word Language:</strong> The term itself and the language it belongs to (e.g., English, Hindi, Gujarati, Sanskrit).</li>
-            <li><strong>Pronunciation Guide:</strong> Phonetic spelling or IPA for each word.</li>
-            <li><strong>Tri-Lingual Meanings:</strong> Dedicated fields strictly for <strong>Hindi</strong>, <strong>Gujarati</strong>, and <strong>English</strong> meanings/translations.</li>
-            <li><strong>Category &amp; Tags:</strong> Assign a category (e.g., Noun, Verb, Idiom, Daily Use) and comma-separated tags for instant filtering and grouping.</li>
-            <li><strong>Optional Fields:</strong> Add a formal <strong>Definition</strong>, numbered <strong>Examples (1, 2, 3...)</strong>, an <strong>Image upload</strong> (auto-compressed to save space), and personal <strong>Notes</strong>.</li>
+            <li><strong>Word &amp; Word Language:</strong> The term itself and its language (e.g., English, Hindi, Gujarati, Sanskrit).</li>
+            <li><strong>Pronunciation Guide:</strong> Phonetic spelling or IPA for each entry.</li>
+            <li><strong>Tri-Lingual Meanings:</strong> Dedicated fields strictly for <strong>English</strong>, <strong>Hindi (हिन्दी)</strong>, and <strong>Gujarati (ગુજરાતી)</strong> meanings.</li>
+            <li><strong>Category &amp; Tags:</strong> Assign a category (e.g., Noun, Verb, Idiom, Daily Use) and comma-separated tags for filtering and grouping.</li>
+            <li><strong>Optional Details:</strong> Add a formal <strong>Definition</strong>, numbered <strong>Examples (1, 2, 3...)</strong>, an <strong>Image upload</strong> (auto-compressed), and personal <strong>Notes</strong>.</li>
           </ul>
         </div>
 
-        <!-- Word Bank & Arrange Guide -->
+        <!-- Word Bank & Navigation Guide -->
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-          <h2 class="font-semibold text-slate-900">2. Organizing, Filtering &amp; Navigation</h2>
+          <h2 class="font-semibold text-slate-900">2. Adding, Organizing &amp; Word Pages</h2>
           <ul class="text-sm text-slate-700 space-y-2">
-            <li><strong>Filter &amp; Search:</strong> Filter by Language, Category, or Tag, or search across words, meanings, definitions, and notes in real time.</li>
-            <li><strong>Arrange / Group By:</strong> Use the <em>Arrange / Group by</em> pills on the Word Bank page to list words in a collapsible <strong>A–Z Index</strong> dictionary view, or group by <strong>Language</strong>, <strong>Category</strong>, or <strong>Tags</strong>.</li>
-            <li><strong>Edit &amp; Delete:</strong> Use the compact action icons at the top-right of every card to view full details, edit, or delete.</li>
-            <li><strong>Back Navigation:</strong> Browser Back button, mobile Back swipe, and desktop <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border border-slate-300 rounded">Backspace</kbd> (outside text boxes) return you to your previous in-app page.</li>
+            <li><strong>Floating + Menu:</strong> Tap the navy blue <strong>+</strong> button in the bottom-right corner of the <strong>Home</strong> or <strong>Word Bank</strong> page to choose <strong>Add Word</strong> or <strong>Bulk Import</strong>.</li>
+            <li><strong>Clean Word List &amp; Detail Pages:</strong> The <strong>Word Bank</strong> displays a clean list of words. Tap any word (or a card in Recently Added Words) to open its dedicated page with full details, <strong>Edit</strong>, and <strong>Delete</strong> controls.</li>
+            <li><strong>Filter &amp; Arrange:</strong> Filter by Language, Category, or Tag, search in real time, or use <strong>Arrange / Group by</strong> for a collapsible <strong>A–Z Index</strong> dictionary view or Language / Category / Tags grouping.</li>
+            <li><strong>Bottom Bar &amp; Back Navigation:</strong> Switch between <strong>Home</strong>, <strong>Word Bank</strong>, and <strong>Guide</strong> at the bottom; browser Back, mobile swipe-back, and desktop <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border border-slate-300 rounded">Backspace</kbd> (outside text boxes) return you cleanly to the previous page.</li>
           </ul>
         </div>
 
         <!-- CSV Import Guide -->
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
           <h2 class="font-semibold text-slate-900">3. Bulk CSV Import Guide</h2>
-          <p class="text-sm text-slate-700">Click <strong>Bulk CSV</strong> on the Word Bank page to upload a <code>.csv</code> file or paste CSV rows directly. You can download a ready-to-use template right inside the modal.</p>
+          <p class="text-sm text-slate-700">Tap the floating <strong>+</strong> button on Home or Word Bank and select <strong>Bulk Import</strong> to upload a <code>.csv</code> file or paste CSV rows directly. A downloadable sample template is built right into the import modal.</p>
           <div class="text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-slate-700 overflow-x-auto">
             word,language,pronunciation,english,hindi,gujarati,category,tags,definition,examples,notes
           </div>
@@ -658,35 +666,29 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
           <h2 class="font-semibold text-slate-900">4. Encrypted Backup &amp; Restore</h2>
           <p class="text-sm text-slate-700">
-            Your dictionary—including uploaded images—can be exported as an encrypted <code>.enc.json</code> file using <strong>AES-GCM 256-bit</strong> encryption with a <strong>PBKDF2-SHA256</strong> key derived from your passphrase.
+            Export your entire dictionary—including uploaded images—as an encrypted <code>.enc.json</code> file using <strong>AES-GCM 256-bit</strong> encryption with a <strong>PBKDF2-SHA256</strong> key derived from your passphrase.
           </p>
           <ul class="text-sm text-slate-700 space-y-1.5">
-            <li><strong>Backup:</strong> Click <strong>Encrypted Backup</strong>, enter a strong passphrase, and save the downloaded file safely.</li>
+            <li><strong>Backup:</strong> Click <strong>Encrypted Backup</strong> on the Word Bank page, enter a strong passphrase, and save the downloaded file safely.</li>
             <li><strong>Restore:</strong> Click <strong>Restore</strong>, select your backup file, enter the exact passphrase, and choose whether to <strong>Merge</strong> with your current words or <strong>Replace</strong> all words.</li>
             <li><strong>Important:</strong> Passphrases are never stored. If you lose your passphrase, the encrypted file cannot be decrypted.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Companion Service Worker (GitHub Pages Offline Reloads) -->
+      <!-- Offline & Android App (PWA) Status -->
       <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <h3 class="font-semibold text-slate-900 text-sm">Companion Service Worker (sw.js)</h3>
+            <h3 class="font-semibold text-slate-900 text-sm">Offline &amp; Android App (PWA)</h3>
             <span id="swStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">Checking...</span>
           </div>
-          <p class="text-xs text-slate-500">Upload <code>sw.js</code> in the same GitHub Pages folder as <code>index.html</code> to enable full offline page reloads.</p>
+          <p class="text-xs text-slate-500">When hosted on GitHub Pages with <code>manifest.webmanifest</code>, <code>sw.js</code>, and app icons, LexiVault supports full offline reloads and Android home-screen installation.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="installPwaBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors inline-flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Install App</span>
-          </button>
-          <button id="aboutDownloadSwBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors inline-flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Download sw.js</span>
-          </button>
-        </div>
+        <button id="installPwaBtn" type="button" class="hidden h-10 px-4 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors inline-flex items-center justify-center gap-2 shrink-0">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Install App</span>
+        </button>
       </div>
 
       <!-- Data Management Footer Card -->
@@ -708,13 +710,57 @@
 
   </main>
 
+  <!-- Bottom Mobile-Style Navigation Bar -->
+  <nav id="bottomNav" class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200" aria-label="Primary Navigation">
+    <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
+      <button data-nav="home" type="button" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors">
+        <span class="nav-icon-wrap flex items-center justify-center">
+          <i data-lucide="home" class="w-5 h-5"></i>
+        </span>
+        <span>Home</span>
+      </button>
+      <button data-nav="bank" type="button" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors">
+        <span class="nav-icon-wrap flex items-center justify-center">
+          <i data-lucide="library" class="w-5 h-5"></i>
+        </span>
+        <span>Word Bank</span>
+      </button>
+      <button data-nav="about" type="button" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors">
+        <span class="nav-icon-wrap flex items-center justify-center">
+          <i data-lucide="help-circle" class="w-5 h-5"></i>
+        </span>
+        <span>Guide</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Floating Add Menu (Add Word & Bulk Import) -->
+  <div id="fabMenu" class="hidden fixed bottom-36 right-5 z-40 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 space-y-1.5" style="min-width: 170px;">
+    <button id="fabAddWordBtn" type="button" class="w-full h-10 px-3 rounded-xl text-left text-xs sm:text-sm font-semibold text-slate-800 hover:bg-indigo-50 hover:text-indigo-700 transition-colors flex items-center gap-2.5">
+      <i data-lucide="plus" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+      <span>Add Word</span>
+    </button>
+    <button id="fabBulkImportBtn" type="button" class="w-full h-10 px-3 rounded-xl text-left text-xs sm:text-sm font-semibold text-slate-800 hover:bg-indigo-50 hover:text-indigo-700 transition-colors flex items-center gap-2.5">
+      <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+      <span>Bulk Import</span>
+    </button>
+  </div>
+
+  <!-- Floating Add Button (Home & Word Bank) -->
+  <button id="floatingAddWordBtn" type="button" title="Add Word or Bulk Import" aria-label="Add Word or Bulk Import" aria-expanded="false" class="fixed bottom-20 right-5 z-30 w-12 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg transition-colors flex items-center justify-center">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true">
+      <path d="M5 12h14"/>
+      <path d="M12 5v14"/>
+    </svg>
+  </button>
+
   <!-- Floating Back to Top Button -->
-  <button id="scrollTopBtn" type="button" title="Back to top" class="hidden fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full bg-slate-900 text-white shadow-lg hover:bg-slate-800 transition-colors flex items-center justify-center">
+  <button id="scrollTopBtn" type="button" title="Back to top" class="hidden fixed bottom-36 right-5 z-30 w-10 h-10 rounded-full bg-slate-900 text-white shadow-lg hover:bg-slate-800 transition-colors flex items-center justify-center">
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </button>
 
   <!-- Toast Notification -->
-  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2"></div>
+  <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2"></div>
 
   <!-- ==================== MODAL: ADD / EDIT WORD ==================== -->
   <div id="wordModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-3 sm:p-5">
@@ -1120,6 +1166,8 @@
       const state = {
         words: [],
         currentPage: 'home',
+        lastListPage: 'bank',
+        activeWordId: null,
         navHistory: ['home'],
         spotlightId: null,
         spotlightShowMeanings: true,
@@ -1249,6 +1297,7 @@
       }
 
       const SVG_ICONS = {
+        'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
         'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
         'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
         'book-a': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7"/><path d="M9.1 11h5.7"/>',
@@ -1259,6 +1308,8 @@
         'eye': '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
         'eye-off': '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
         'file-spreadsheet': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',
+        'help-circle': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+        'home': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
         'folder-kanban': '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/>',
         'image-plus': '<path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/>',
         'key-round': '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
@@ -1298,65 +1349,6 @@
         });
       }
 
-      const SW_SOURCE = `const CACHE_NAME = 'lexivault-offline-v1';
-const PRECACHE_URLS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
-          return res;
-        })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
-    );
-    return;
-  }
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return res;
-      });
-    })
-  );
-});
-`;
-
-      function downloadCompanionSw() {
-        const blob = new Blob([SW_SOURCE], { type: 'application/javascript;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'sw.js';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Companion sw.js downloaded!', 'success');
-      }
-
       let deferredInstallPrompt = null;
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
@@ -1389,41 +1381,63 @@ self.addEventListener('fetch', (event) => {
 
       // ==================== NAVIGATION (with Back / Backspace support) ====================
       function navigateTo(page, pushToHistory = true) {
-        if (!['home', 'bank', 'about'].includes(page)) page = 'home';
+        if (!['home', 'bank', 'about', 'word'].includes(page)) page = 'home';
         const prev = state.currentPage;
+        if (page !== 'word') state.lastListPage = page === 'home' ? 'home' : 'bank';
         state.currentPage = page;
+
+        closeFabMenu();
+        if (page === 'home') renderHome();
+        if (page === 'bank') renderWordBank();
+        if (page === 'word') renderWordDetailPage();
+
+        const navHighlight = page === 'word' ? 'bank' : page;
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const active = btn.dataset.nav === navHighlight;
+          btn.className = active
+            ? 'nav-btn is-active flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-indigo-700 transition-colors'
+            : 'nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-500 hover:text-slate-800 transition-colors';
+        });
 
         document.querySelectorAll('.page-section').forEach((sec) => {
           sec.classList.toggle('active', sec.id === `page-${page}`);
         });
 
-        document.querySelectorAll('.nav-btn').forEach((btn) => {
-          const active = btn.dataset.nav === page;
-          btn.className = active
-            ? 'nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 transition-colors flex items-center gap-1.5'
-            : 'nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors flex items-center gap-1.5';
-        });
-
-        if (pushToHistory && prev !== page) {
+        if (pushToHistory && (prev !== page || page === 'word')) {
           state.navHistory.push(page);
           try {
-            history.pushState({ page }, '', `#${page}`);
+            const hash = page === 'word' && state.activeWordId ? `#word/${state.activeWordId}` : `#${page}`;
+            history.pushState({ page, wordId: state.activeWordId }, '', hash);
           } catch (_) {}
         }
 
-        if (page === 'home') renderHome();
-        if (page === 'bank') renderWordBank();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const fab = document.getElementById('floatingAddWordBtn');
+        if (fab) fab.classList.toggle('hidden', page !== 'home' && page !== 'bank');
+
         refreshIcons();
+        window.scrollTo(0, 0);
+      }
+
+      function openWordPage(wordId, pushToHistory = true) {
+        const exists = state.words.some((w) => w.id === wordId);
+        if (!exists) return;
+        state.activeWordId = wordId;
+        navigateTo('word', pushToHistory);
       }
 
       window.addEventListener('popstate', (e) => {
         if (e.state && e.state.page) {
+          if (e.state.page === 'word' && e.state.wordId) {
+            state.activeWordId = e.state.wordId;
+          }
           navigateTo(e.state.page, false);
         } else {
-          const hashPage = (location.hash || '').replace('#', '');
-          if (['home', 'bank', 'about'].includes(hashPage)) {
-            navigateTo(hashPage, false);
+          const hash = (location.hash || '').replace('#', '');
+          if (hash.startsWith('word/')) {
+            state.activeWordId = hash.slice(5);
+            navigateTo('word', false);
+          } else if (['home', 'bank', 'about'].includes(hash)) {
+            navigateTo(hash, false);
           } else if (state.currentPage !== 'home') {
             navigateTo('home', false);
           }
@@ -1456,7 +1470,15 @@ self.addEventListener('fetch', (event) => {
           .some((id) => !document.getElementById(id).classList.contains('hidden'));
       }
 
+      function closeFabMenu() {
+        const menu = document.getElementById('fabMenu');
+        const fab = document.getElementById('floatingAddWordBtn');
+        if (menu) menu.classList.add('hidden');
+        if (fab) fab.setAttribute('aria-expanded', 'false');
+      }
+
       function closeAllModals() {
+        closeFabMenu();
         ['wordModal', 'detailModal', 'csvModal', 'backupModal', 'restoreModal', 'confirmModal']
           .forEach((id) => document.getElementById(id).classList.add('hidden'));
       }
@@ -1656,80 +1678,89 @@ self.addEventListener('fetch', (event) => {
         return filtered;
       }
 
-      function renderWordCardHtml(w) {
+      function renderWordListRowHtml(w) {
+        return `
+          <button type="button" data-open-word="${escapeHtml(w.id)}" class="w-full text-left bg-white border border-slate-200 rounded-xl px-4 py-4 hover:border-indigo-300 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3">
+            <span class="font-semibold text-slate-900 text-sm sm:text-base break-words">${escapeHtml(w.word)}</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </button>
+        `;
+      }
+
+      function renderWordDetailPage() {
+        const body = document.getElementById('wordDetailPageBody');
+        const backBtn = document.getElementById('wordPageBackBtn');
+        if (backBtn) {
+          const backLabel = state.lastListPage === 'home' ? 'Back to Home' : 'Back to Word Bank';
+          const span = backBtn.querySelector('span');
+          if (span) span.textContent = backLabel;
+        }
+
+        const w = state.words.find((x) => x.id === state.activeWordId);
+        if (!w) {
+          body.innerHTML = `
+            <div class="text-center py-8 space-y-2">
+              <p class="text-sm font-semibold text-slate-700">Word not found</p>
+              <p class="text-xs text-slate-400">This word may have been deleted.</p>
+            </div>`;
+          return;
+        }
+
         const examplesHtml = (w.examples && w.examples.length)
-          ? `<div class="pt-2 border-t border-slate-100">
-              <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1">Examples</p>
-              <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700">
+          ? `<div class="space-y-1.5">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Examples</p>
+              <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
                 ${w.examples.map((ex) => `<li>${escapeHtml(ex)}</li>`).join('')}
               </ol>
             </div>`
           : '';
 
-        const imageHtml = w.image
-          ? `<div class="mt-2">
-              <img src="${escapeHtml(w.image)}" alt="${escapeHtml(w.word)}" data-detail-id="${escapeHtml(w.id)}" class="cursor-pointer w-full h-36 object-cover rounded-xl border border-slate-200" />
-            </div>`
-          : '';
-
         const tagsHtml = (w.tags && w.tags.length)
-          ? `<div class="flex flex-wrap gap-1.5 pt-2">
-              ${w.tags.map((t) => `<button type="button" data-tag-click="${escapeHtml(t)}" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-medium text-slate-600 transition-colors">#${escapeHtml(t)}</button>`).join('')}
+          ? `<div class="space-y-1.5">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tags</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${w.tags.map((t) => `<button type="button" data-word-tag="${escapeHtml(t)}" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-medium text-slate-600 transition-colors">#${escapeHtml(t)}</button>`).join('')}
+              </div>
             </div>`
           : '';
 
-        return `
-          <article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
-              <!-- Compact top action bar (mobile-friendly) -->
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h3 class="font-bold text-slate-900 text-base sm:text-lg leading-snug break-words">${escapeHtml(w.word)}</h3>
-                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700">${escapeHtml(w.language || 'General')}</span>
-                    ${w.category ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700">${escapeHtml(w.category)}</span>` : ''}
-                  </div>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" data-action="view" data-id="${escapeHtml(w.id)}" title="View full details" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-indigo-600 transition-colors">
-                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                  </button>
-                  <button type="button" data-action="edit" data-id="${escapeHtml(w.id)}" title="Edit word" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-emerald-600 transition-colors">
-                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                  </button>
-                  <button type="button" data-action="delete" data-id="${escapeHtml(w.id)}" title="Delete word" class="p-1.5 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition-colors">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                </div>
-              </div>
-
-              ${w.pronunciation ? `<p class="text-xs font-mono text-slate-500">${escapeHtml(w.pronunciation)}</p>` : ''}
-
-              ${imageHtml}
-
-              <!-- Meanings in English, Hindi, Gujarati -->
-              <div class="space-y-1.5 bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs">
-                <div class="flex gap-2">
-                  <span class="font-semibold text-slate-500 w-16 shrink-0">English:</span>
-                  <span class="text-slate-800">${escapeHtml(w.meanings?.english || '—')}</span>
-                </div>
-                <div class="flex gap-2">
-                  <span class="font-semibold text-slate-500 w-16 shrink-0">Hindi:</span>
-                  <span class="text-slate-800">${escapeHtml(w.meanings?.hindi || '—')}</span>
-                </div>
-                <div class="flex gap-2">
-                  <span class="font-semibold text-slate-500 w-16 shrink-0">Gujarati:</span>
-                  <span class="text-slate-800">${escapeHtml(w.meanings?.gujarati || '—')}</span>
-                </div>
-              </div>
-
-              ${w.definition ? `<p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-700">Definition:</strong> ${escapeHtml(w.definition)}</p>` : ''}
-              ${examplesHtml}
-              ${w.notes ? `<p class="text-xs text-slate-500 bg-amber-50/60 border border-amber-100 rounded-lg p-2"><strong class="text-amber-800">Note:</strong> ${escapeHtml(w.notes)}</p>` : ''}
+        body.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-2xl font-bold text-slate-900 break-words">${escapeHtml(w.word)}</h1>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">${escapeHtml(w.language || 'General')}</span>
+              ${w.category ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700">${escapeHtml(w.category)}</span>` : ''}
             </div>
+            ${w.pronunciation ? `<p class="text-sm font-mono text-slate-500">${escapeHtml(w.pronunciation)}</p>` : ''}
+          </div>
 
-            ${tagsHtml}
-          </article>
+          ${w.image ? `<img src="${escapeHtml(w.image)}" alt="${escapeHtml(w.word)}" class="w-full max-h-64 object-contain rounded-xl border border-slate-200 bg-slate-50" />` : ''}
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Meanings / Translations</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <span class="text-[11px] font-semibold text-slate-400 uppercase">English</span>
+                <p class="text-sm text-slate-900 mt-1">${escapeHtml(w.meanings?.english || '—')}</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <span class="text-[11px] font-semibold text-slate-400 uppercase">Hindi (हिन्दी)</span>
+                <p class="text-sm text-slate-900 mt-1">${escapeHtml(w.meanings?.hindi || '—')}</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <span class="text-[11px] font-semibold text-slate-400 uppercase">Gujarati (ગુજરાતી)</span>
+                <p class="text-sm text-slate-900 mt-1">${escapeHtml(w.meanings?.gujarati || '—')}</p>
+              </div>
+            </div>
+          </div>
+
+          ${w.definition ? `<div class="space-y-1"><p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Definition</p><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(w.definition)}</p></div>` : ''}
+
+          ${examplesHtml}
+
+          ${w.notes ? `<div class="text-sm text-slate-700 bg-amber-50/70 border border-amber-200 rounded-xl p-3.5"><strong>Notes:</strong> ${escapeHtml(w.notes)}</div>` : ''}
+
+          ${tagsHtml}
         `;
       }
 
@@ -1767,7 +1798,10 @@ self.addEventListener('fetch', (event) => {
         document.getElementById('groupCollapseControls').classList.toggle('hidden', groupBy === 'none');
 
         if (groupBy === 'none') {
-          container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${items.map(renderWordCardHtml).join('')}</div>`;
+          container.innerHTML = `
+            <div class="space-y-3">
+              ${items.map(renderWordListRowHtml).join('')}
+            </div>`;
         } else {
           const groups = {};
           items.forEach((w) => {
@@ -1820,10 +1854,8 @@ self.addEventListener('fetch', (event) => {
                   </div>
                   <span class="text-xs text-slate-400">${isCollapsed ? 'Expand' : 'Collapse'}</span>
                 </button>
-                <div class="${isCollapsed ? 'hidden' : 'p-4 border-t border-slate-100'}">
-                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    ${groups[gKey].map(renderWordCardHtml).join('')}
-                  </div>
+                <div class="${isCollapsed ? 'hidden' : 'p-3.5 border-t border-slate-100 bg-slate-50/50 space-y-3'}">
+                  ${groups[gKey].map(renderWordListRowHtml).join('')}
                 </div>
               </div>
             `;
@@ -2180,10 +2212,31 @@ self.addEventListener('fetch', (event) => {
           btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
         });
 
-        // Home controls
-        document.getElementById('homeAddWordBtn').addEventListener('click', () => openWordModal());
-        document.getElementById('homeGoBankBtn').addEventListener('click', () => navigateTo('bank'));
-        document.getElementById('aboutDownloadSwBtn').addEventListener('click', downloadCompanionSw);
+        // Floating Add menu (Add Word & Bulk Import)
+        document.getElementById('floatingAddWordBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const menu = document.getElementById('fabMenu');
+          const willOpen = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden', !willOpen);
+          e.currentTarget.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.getElementById('fabAddWordBtn').addEventListener('click', () => {
+          closeFabMenu();
+          openWordModal();
+        });
+        document.getElementById('fabBulkImportBtn').addEventListener('click', () => {
+          closeFabMenu();
+          document.getElementById('csvPasteInput').value = '';
+          previewCsvInput();
+          document.getElementById('csvModal').classList.remove('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          const menu = document.getElementById('fabMenu');
+          const fab = document.getElementById('floatingAddWordBtn');
+          if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !fab.contains(e.target)) {
+            closeFabMenu();
+          }
+        });
         document.getElementById('installPwaBtn').addEventListener('click', async () => {
           if (!deferredInstallPrompt) return;
           deferredInstallPrompt.prompt();
@@ -2231,16 +2284,10 @@ self.addEventListener('fetch', (event) => {
 
         document.getElementById('recentWordsGrid').addEventListener('click', (e) => {
           const card = e.target.closest('[data-detail-id]');
-          if (card) openDetailModal(card.dataset.detailId);
+          if (card) openWordPage(card.dataset.detailId);
         });
 
         // Bank toolbar
-        document.getElementById('bankAddWordBtn').addEventListener('click', () => openWordModal());
-        document.getElementById('bankBulkCsvBtn').addEventListener('click', () => {
-          document.getElementById('csvPasteInput').value = '';
-          previewCsvInput();
-          document.getElementById('csvModal').classList.remove('hidden');
-        });
         document.getElementById('bankBackupBtn').addEventListener('click', () => {
           document.getElementById('backupForm').reset();
           document.getElementById('backupModal').classList.remove('hidden');
@@ -2322,41 +2369,40 @@ self.addEventListener('fetch', (event) => {
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return;
           }
-          const actionBtn = e.target.closest('[data-action]');
-          if (actionBtn) {
-            const id = actionBtn.dataset.id;
-            const action = actionBtn.dataset.action;
-            const item = state.words.find((w) => w.id === id);
-            if (!item) return;
-
-            if (action === 'view') openDetailModal(id);
-            else if (action === 'edit') openWordModal(id);
-            else if (action === 'delete') {
-              openConfirm(
-                'Delete Word',
-                `Are you sure you want to delete "${item.word}"?`,
-                async () => {
-                  state.words = state.words.filter((w) => w.id !== id);
-                  await saveAllWordsToStorage(state.words);
-                  renderWordBank();
-                  showToast('Word deleted.', 'info');
-                },
-                'Delete'
-              );
-            }
-            return;
+          const openRow = e.target.closest('[data-open-word]');
+          if (openRow) {
+            openWordPage(openRow.dataset.openWord);
           }
+        });
 
-          const tagBtn = e.target.closest('[data-tag-click]');
+        // Separate Word Detail Page listeners
+        document.getElementById('wordPageBackBtn').addEventListener('click', () => {
+          navigateTo(state.lastListPage || 'bank');
+        });
+        document.getElementById('wordPageEditBtn').addEventListener('click', () => {
+          if (state.activeWordId) openWordModal(state.activeWordId);
+        });
+        document.getElementById('wordPageDeleteBtn').addEventListener('click', () => {
+          const item = state.words.find((w) => w.id === state.activeWordId);
+          if (!item) return;
+          openConfirm(
+            'Delete Word',
+            `Are you sure you want to delete "${item.word}"?`,
+            async () => {
+              state.words = state.words.filter((w) => w.id !== item.id);
+              await saveAllWordsToStorage(state.words);
+              state.activeWordId = null;
+              navigateTo(state.lastListPage || 'bank');
+              showToast('Word deleted.', 'info');
+            },
+            'Delete'
+          );
+        });
+        document.getElementById('wordDetailPageBody').addEventListener('click', (e) => {
+          const tagBtn = e.target.closest('[data-word-tag]');
           if (tagBtn) {
-            state.bankFilters.tag = tagBtn.dataset.tagClick;
-            renderWordBank();
-            return;
-          }
-
-          const img = e.target.closest('img[data-detail-id]');
-          if (img) {
-            openDetailModal(img.dataset.detailId);
+            state.bankFilters.tag = tagBtn.dataset.wordTag;
+            navigateTo('bank');
           }
         });
 
@@ -2448,6 +2494,7 @@ self.addEventListener('fetch', (event) => {
           await saveAllWordsToStorage(state.words);
           document.getElementById('wordModal').classList.add('hidden');
           if (state.currentPage === 'home') renderHome();
+          else if (state.currentPage === 'word') renderWordDetailPage();
           else renderWordBank();
         });
 
